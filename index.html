@@ -323,7 +323,15 @@
             <div class="clicker-main">
                 <div class="left">
                     <h3>Shells: <span class="shell-cost">0</span></h3>
-                    <img src="images/seashell.png" alt="seashell clicker button" onclick="incrementShell()" class="clicker-img">
+
+                    <div id="shell-img-container">
+                    <img src="images/seashell.png" alt="seashell clicker button" onclick="incrementShell(event)" class="clicker-img" draggable="false">
+                    </div>
+
+                    <div class="statistics">
+                        <p id="c">Shells per click: <span class="spc-text">1</span></p>
+                        <p id="s">Shells per sec.: <span class="sps-text">0</span></p>
+                    </div>
                 </div>
                 <div class="right">
 
@@ -333,11 +341,14 @@
                         <div class="left-section">
                             <img src="images/rock.png" alt="rock" class="upgrade-img">
                         </div>
-                        <div class="right-section">
+                        <div class="mid-section">
                             <h4>Rock Friend</h4>
                             <div class="cost">
-                                <p>Cost: <span class="rock-cost">20</span> shells</p>
+                                <p>Cost: <span class="rock-cost">10</span> shells</p>
                             </div>
+                        </div>
+                        <div class="right-section">
+                            <p>Level <span class="rock-level">0</span></p>
                         </div>
                         <div class="upgrade-info">
                             <p>+<span class="rock-increase">1</span> shell per click</p>
@@ -348,14 +359,17 @@
                         <div class="left-section">
                             <img src="images/kelp.png" alt="kelp" class="upgrade-img">
                         </div>
-                        <div class="right-section">
+                        <div class="mid-section">
                             <h4>Kelp</h4>
                             <div class="cost">
-                                <p>Cost: <span class="kelp-cost">50</span> shells</p>
+                                <p>Cost: <span class="kelp-cost">120</span> shells</p>
                             </div>
                         </div>
+                        <div class="right-section">
+                            <p>Level <span class="kelp-level">0</span></p>
+                        </div>
                         <div class="upgrade-info">
-                            <p>+3 shell per click</p>
+                            <p>+<span class="kelp-increase">3</span> shell per sec.</p>
                         </div>
                     </div>
 
@@ -363,14 +377,17 @@
                         <div class="left-section">
                             <img src="images/fish.png" alt="fish" class="upgrade-img">
                         </div>
-                        <div class="right-section">
-                            <h4>Very Yummy Fish</h4>
+                        <div class="mid-section">
+                            <h4>Yummy Fish</h4>
                             <div class="cost">
-                                <p>Cost: <span class="fish-cost">105</span> shells</p>
+                                <p>Cost: <span class="fish-cost">500</span> shells</p>
                             </div>
                         </div>
+                        <div class="right-section">
+                            <p>Level <span class="fish-level">0</span></p>
+                        </div>
                         <div class="upgrade-info">
-                            <p>+5 shell per click</p>
+                            <p>+<span class="fish-increase">5</span> shell per sec.</p>
                         </div>
                     </div>
 
@@ -378,14 +395,17 @@
                         <div class="left-section">
                             <img src="images/crab.png" alt="crab" class="upgrade-img">
                         </div>
-                        <div class="right-section">
-                            <h4>A Cool Crab</h4>
+                        <div class="mid-section">
+                            <h4>Cool Crab</h4>
                             <div class="cost">
-                                <p>Cost: <span class="crab-cost">260</span> shells</p>
+                                <p>Cost: <span class="crab-cost">1000</span> shells</p>
                             </div>
                         </div>
+                        <div class="right-section">
+                            <p>Level <span class="crab-level">0</span></p>
+                        </div>
                         <div class="upgrade-info">
-                            <p>+7 shell per click</p>
+                            <p>+<span class="crab-increase">7</span> shell per sec.</p>
                         </div>
                     </div>
 
@@ -393,14 +413,17 @@
                         <div class="left-section">
                             <img src="images/sea-urchin.png" alt="Sea Urchin" class="upgrade-img">
                         </div>
-                        <div class="right-section">
+                        <div class="mid-section">
                             <h4>Sea Urchin</h4>
                             <div class="cost">
-                                <p>Cost: <span class="urchin-cost">1200</span> shells</p>
+                                <p>Cost: <span class="urchin-cost">5000</span> shells</p>
                             </div>
                         </div>
+                        <div class="right-section">
+                            <p>Level <span class="urchin-level">0</span></p>
+                        </div>
                         <div class="upgrade-info">
-                            <p>+10 shell per click</p>
+                            <p>+<span class="urchin-increase">10</span> shell per sec.</p>
                         </div>
                     </div>
 
@@ -408,14 +431,17 @@
                         <div class="left-section">
                             <img src="images/clicker-otter.png" alt="An Otter" class="upgrade-img">
                         </div>
-                        <div class="right-section">
-                            <h4>A Very Cute Otter</h4>
+                        <div class="mid-section">
+                            <h4>Cute Otter</h4>
                             <div class="cost">
-                                <p>Cost: <span class="otter-cost">8000</span> shells</p>
+                                <p>Cost: <span class="otter-cost">15000</span> shells</p>
                             </div>
                         </div>
+                        <div class="right-section">
+                            <p>Level <span class="otter-level">0</span></p>
+                        </div>
                         <div class="upgrade-info">
-                            <p>+15 shell per click</p>
+                            <p>+<span class="otter-increase">15</span> shell per sec.</p>
                         </div>
                     </div>
                 </div>
@@ -455,18 +481,6 @@
                         </label>
                         <button class="delete-button">
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#4b2e21bf"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
-                        </button>
-                    </li>
-                    <li class="task">
-                        <input type="checkbox" id="todo-2">
-                        <label class="custom-checkbox" for="todo-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="transparent"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-                        </label>
-                        <label class="todo-text" for="todo-2">
-                            finish work
-                        </label>
-                        <button class="delete-button">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#4b2e21bf "><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
                         </button>
                     </li> -->
                 </ul>

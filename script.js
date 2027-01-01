@@ -324,8 +324,8 @@ function clearDisplay() {
 
 //for clicker
 
-var clickerScreen = document.querySelector("#clicker")
-var clickerScreenClose = document.querySelector("#close-clicker")
+var clickerScreen = document.querySelector("#clicker");
+var clickerScreenClose = document.querySelector("#close-clicker");
 clickerScreenClose.addEventListener("click", () => closeWindow(clickerScreen));
 
 var clickerScreenOpen = document.querySelector("#clicker-app");
@@ -334,79 +334,173 @@ clickerScreenOpen.addEventListener("click", () => openWindow(clickerScreen));
 let shell= document.querySelector('.shell-cost');
 let parsedShell = parseFloat(shell.innerHTML);
 
-spc = 1
+let spc = 1;
 
-function incrementShell() {
-  parsedShell += spc;
-  shell.innerHTML = parsedShell;
+let sps = 0;
+
+let spcText = document.querySelector(".spc-text");
+let spsText = document.querySelector(".sps-text");
+
+let shellImgContainer = document.querySelector("#shell-img-container");
+
+setInterval(() =>{
+  parsedShell += sps/10;
+  shell.innerHTML = Math.round(parsedShell);
+  spcText.innerHTML = Math.round(spc);
+  spsText.innerHTML = Math.round(sps);
+}, 100)
+
+function incrementShell(event) {
+  shell.innerHTML = Math.round(parsedShell += spc);
+
+  var x = event.offsetX;
+  var y = event.offsetY;
+
+  const div = document.createElement('div');
+  div.innerHTML = `+${Math.round(spc)}`;
+  div.style.cssText = `color: #4b2e21; position: absolute; top: ${y}px; left: ${x}px; font-size: 15px; font-family: "Yusei Magic", sans-serif; pointer-events: none;`;
+  shellImgContainer.appendChild(div);
+
+  div.classList.add("fade-up");
+
+  timeout(div);
 }
+
+const timeout = (div) => {
+  setTimeout(()=> {
+    div.remove();
+  },800)
+};
 
 let rockCost = document.querySelector('.rock-cost');
 let parsedRockCost = parseFloat(rockCost.innerHTML);
 
+let rockLevel = document.querySelector('.rock-level');
 let rockIncrease = document.querySelector('.rock-increase');
 let parsedRockIncrease = parseFloat(rockIncrease.innerHTML);
 
 function buyRock() {
   if (parsedShell >= parsedRockCost) {
-    parsedShell -= parsedRockCost;
-    shell.innerHTML = parsedShell;
+    shell.innerHTML = Math.round(parsedShell -= parsedRockCost);
+
+    rockLevel.innerHTML ++
+
+    parsedRockIncrease = parseFloat((parsedRockIncrease * 1.05).toFixed(2));
+    rockIncrease.innerHTML = parsedRockIncrease;
     spc += parsedRockIncrease;
+
+    parsedRockCost *= 1.2;
+    rockCost.innerHTML = Math.round(parsedRockCost);
   }
 }
 
 let kelpCost = document.querySelector('.kelp-cost');
 let parsedKelpCost = parseFloat(kelpCost.innerHTML);
 
+let kelpLevel = document.querySelector('.kelp-level');
+let kelpIncrease = document.querySelector('.kelp-increase');
+let parsedKelpIncrease = parseFloat(kelpIncrease.innerHTML);
+
 function buyKelp() {
   if (parsedShell >= parsedKelpCost) {
-    parsedShell -= parsedKelpCost;
-    shell.innerHTML = parsedShell;
-    spc += 1;
+    shell.innerHTML = Math.round(parsedShell -= parsedKelpCost);
+
+    kelpLevel.innerHTML ++
+
+    parsedKelpIncrease = parseFloat((parsedKelpIncrease * 1.05).toFixed(2));
+    kelpIncrease.innerHTML = parsedKelpIncrease;
+    sps += parsedKelpIncrease;
+
+    parsedKelpCost *= 1.8;
+    kelpCost.innerHTML = Math.round(parsedKelpCost);
   }
 }
 
 let fishCost = document.querySelector('.fish-cost');
 let parsedFishCost = parseFloat(fishCost.innerHTML);
 
+let fishLevel = document.querySelector('.fish-level');
+let fishIncrease = document.querySelector('.fish-increase');
+let parsedFishIncrease = parseFloat(fishIncrease.innerHTML);
+
 function buyFish() {
-  if (parsedShell >= parsedFishCost) {
-    parsedShell -= parsedFishCost;
-    shell.innerHTML = parsedShell;
-    spc += 2;
+ if (parsedShell >= parsedFishCost) {
+    shell.innerHTML = Math.round(parsedShell -= parsedFishCost);
+
+    fishLevel.innerHTML ++
+
+    parsedFishIncrease = parseFloat((parsedFishIncrease * 1.05).toFixed(2));
+    fishIncrease.innerHTML = parsedFishIncrease;
+    sps += parsedFishIncrease;
+
+    parsedFishCost *= 1.8;
+    fishCost.innerHTML = Math.round(parsedFishCost);
   }
 }
 
 let crabCost = document.querySelector('.crab-cost');
 let parsedCrabCost = parseFloat(crabCost.innerHTML);
 
+let crabLevel = document.querySelector('.crab-level');
+let crabIncrease = document.querySelector('.crab-increase');
+let parsedCrabIncrease = parseFloat(crabIncrease.innerHTML);
+
 function buyCrab() {
-  if (parsedShell >= parsedCrabCost) {
-    parsedShell -= parsedCrabCost;
-    shell.innerHTML = parsedShell;
-    spc += 2;
+ if (parsedShell >= parsedCrabCost) {
+    shell.innerHTML = Math.round(parsedShell -= parsedCrabCost);
+
+    crabLevel.innerHTML ++
+
+    parsedCrabIncrease = parseFloat((parsedCrabIncrease * 1.05).toFixed(2));
+    crabIncrease.innerHTML = parsedCrabIncrease;
+    sps += parsedCrabIncrease;
+
+    parsedCrabCost *= 1.8;
+    crabCost.innerHTML = Math.round(parsedCrabCost);
   }
 }
 
 let urchinCost = document.querySelector('.urchin-cost');
 let parsedUrchinCost = parseFloat(urchinCost.innerHTML);
 
+let urchinLevel = document.querySelector('.urchin-level');
+let urchinIncrease = document.querySelector('.urchin-increase');
+let parsedUrchinIncrease = parseFloat(urchinIncrease.innerHTML);
+
 function buyUrchin() {
   if (parsedShell >= parsedUrchinCost) {
-    parsedShell -= parsedUrchinCost;
-    shell.innerHTML = parsedShell;
-    spc += 3;
+    shell.innerHTML = Math.round(parsedShell -= parsedUrchinCost);
+
+    urchinLevel.innerHTML ++
+
+    parsedUrchinIncrease = parseFloat((parsedUrchinIncrease * 1.05).toFixed(2));
+    urchinIncrease.innerHTML = parsedUrchinIncrease;
+    sps += parsedUrchinIncrease;
+
+    parsedUrchinCost *= 1.8;
+    urchinCost.innerHTML = Math.round(parsedUrchinCost);
   }
 }
 
 let otterCost = document.querySelector('.otter-cost');
 let parsedOtterCost = parseFloat(otterCost.innerHTML);
 
+let otterLevel = document.querySelector('.otter-level');
+let otterIncrease = document.querySelector('.otter-increase');
+let parsedOtterIncrease = parseFloat(otterIncrease.innerHTML);
+
 function buyOtter() {
   if (parsedShell >= parsedOtterCost) {
-    parsedShell -= parsedOtterCost;
-    shell.innerHTML = parsedShell;
-    spc += 5;
+    shell.innerHTML = Math.round(parsedShell -= parsedOtterCost);
+
+    otterLevel.innerHTML ++
+
+    parsedOtterIncrease = parseFloat((parsedOtterIncrease * 1.05).toFixed(2));
+    otterIncrease.innerHTML = parsedOtterIncrease;
+    sps += parsedOtterIncrease;
+
+    parsedOtterCost *= 1.8;
+    otterCost.innerHTML = Math.round(parsedOtterCost);
   }
 }
 
